@@ -1,0 +1,25 @@
+# ==============================================================================
+# File: robots.txt
+# Project: Buscador de Contatos
+# URL: https://devsilvio41.github.io/Buscador-de-Contatos/
+# Author: Silvio / Front-End Architecture
+# ==============================================================================
+
+# Regras padrão para todos os robôs de busca de conteúdo web
+User-agent: *
+
+# Permitir a indexação de todo o conteúdo público principal
+Allow: /
+
+# Bloquear diretórios e arquivos de suporte/desenvolvimento que não precisam ser indexados
+Disallow: /assets/css/
+Disallow: /assets/js/
+Disallow: /src/
+Disallow: /*.json$
+
+# Bloquear parâmetros de busca/filtragem dinâmicos na URL para evitar conteúdo duplicado
+# Exemplo: ?search=..., ?filter=...
+Disallow: /*?*
+
+# Localização do Sitemap do site (Otimização para SEO e Indexação)
+Sitemap: https://devsilvio41.github.io/Buscador-de-Contatos/sitemap.xml
