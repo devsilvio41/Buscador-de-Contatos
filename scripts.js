@@ -1,5 +1,6 @@
-let p = document.querySelector("p");
-let input = document.querySelector("input");
+let result = document.querySelector("p.result");
+let input = document.querySelector("input.input-search");
+let button = document.querySelector("button.search-button");
 
 let contacts = [
     { name: "Rodolfo", number: "(15) 94343-3434" },
@@ -8,17 +9,45 @@ let contacts = [
     { name: "Maria", number: "(14) 34343-3476" },
 ];
 
+function showFound(contact) {
+    result.replaceChildren();
+
+    let title = document.createElement("h2");
+    title.textContent = "Contato encontrado";
+
+    let name = document.createElement("span");
+    name.textContent = `Nome: ${contact.name}`;
+
+    let number = document.createElement("span");
+    number.textContent = `Tel: ${contact.number}`;
+
+    result.append(title, name, document.createElement("br"), number);
+}
+
+function showNotFound() {
+    result.replaceChildren();
+
+    let title = document.createElement("h3");
+    title.textContent = "Contato não encontrado!";
+
+    result.append(title);
+}
+
 function search() {
+    let query = input.value.trim();
+
     // O laço percorre a lista de contatos
     for (let i = 0; i < contacts.length; i++) {
 
         // Verifica se o valor do input é igual ao nome do contato atual
-        if (input.value === contacts[i].name) {
-            p.innerHTML = `<h2>Contato encontrado</h2> <br /> Nome: ${contacts[i].name} <br /> Tel: ${contacts[i].number}`;
+        if (query === contacts[i].name) {
+            showFound(contacts[i]);
             return; // Encerra a busca assim que encontra o contato
-        } else {
-            p.innerHTML = "<h3>Contato não encontrado!</h3>";
         }
 
     } // Fechamento do laço for
+
+    showNotFound();
 } // Fechamento da função search
+
+button.addEventListener("click", search);

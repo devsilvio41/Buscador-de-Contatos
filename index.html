@@ -3,6 +3,9 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -37,25 +40,22 @@
         content="Aplicação simples e rápida para busca de contatos telefônicos por nome. Encontre informações de contato instantaneamente.">
     <meta name="twitter:image" content="https://devsilvio41.github.io/Buscador-de-Contatos/capa-preview.jpg">
 
-    <link rel="stylesheet" href="style.css">
     <meta name="google-site-verification" content="z3rsT5_RaRrP5bge7wnRGubV-gnTYpyU9vcdyKtKkVk" />
-</head>
-
 </head>
 
 <body>
     <main>
         <h1>Buscador de contatos - DevClub exercício de fixação JavaScript Pt2 - Curso Dev Front End </h1>
         <img class="header-logo" src="./logo.png" />
-        <input class="input-search" placeholder="Digite o nome do usuáro">
-        <p></p>
-        <button onclick="search()">Procurar</button>
+        <input class="input-search" placeholder="Digite o nome do usuáro" maxlength="64">
+        <p class="result"></p>
+        <button class="search-button" type="button">Procurar</button>
         <p class="footer">Projeto de Fixação JavaScript <br />Aluno: Sílvio - 🔥
             <a class="linkedin" href="https://www.linkedin.com/in/silvioribas/" title="Perfil Linkedin"
-                target="_blank">Linkedin</a><br />
+                target="_blank" rel="noopener noreferrer">Linkedin</a><br />
         </p>
         <p>
-            <a href="https://api.membros.devclub.com.br/r/REF_MY7YTPR-" target="_blank"
+            <a href="https://api.membros.devclub.com.br/r/REF_MY7YTPR-" target="_blank" rel="noopener noreferrer"
                 title="Formação Devcluv FS">Formações DevClub - Programação
                 do Zero ao Avançado</a>
         </p>
