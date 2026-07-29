@@ -22,3 +22,7 @@ function search() {
 
     } // Fechamento do laço for
 } // Fechamento da função search
+
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = { search, contacts };
+}
